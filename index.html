@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.googleusercontent.com"><link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <script src="config.js"></script>
 <style>
   *{box-sizing:border-box}
@@ -75,7 +76,7 @@
   .ph picture,.ph img.bg{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%}
   .ph img.bg{object-fit:cover;object-position:58% 46%}
   .ph::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:1;background:linear-gradient(180deg,#323D27 0%,rgba(50,61,39,.85) 8%,rgba(50,61,39,.3) 20%,rgba(30,39,22,0) 34%)}
-  @media (max-width:700px){.ph img.bg{object-position:58% 40%}}
+  @media (max-width:700px){.ph{flex:0 0 auto;min-height:0;height:min(92vw,52vh)}.ph img.bg{object-position:50% 30%}}
   .sp.g .id .lg{width:min(24vw,90px)}
   .sp.g .id h1{font-size:28px}
   .sp.g .ins{margin-top:14px}
@@ -94,7 +95,7 @@
 @media (min-width:700px){#bioOv{align-items:center}}
   .status-actions #goBtn{background:#F2A516;color:#261D06;font-weight:800;min-width:135px}
   .status-actions a{text-decoration:none}.status-actions #guideBtn{background:transparent}
-  @media(max-width:430px){.status-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status-actions>*{min-width:0;white-space:normal;text-align:center}.status-actions #goBtn{grid-column:1/-1}.top{padding-top:calc(12px + env(safe-area-inset-top))}.id .lg{width:min(22vw,82px)}.id h1{margin-top:8px}.ld{margin-top:12px}}
+  @media(max-width:430px){.status-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.status-actions>*{min-width:0;white-space:normal;text-align:center;flex:0 1 calc(50% - 4px)}.status-actions #goBtn{flex:1 1 100%}.top{padding-top:calc(12px + env(safe-area-inset-top))}.id .lg{width:min(22vw,82px)}.id h1{margin-top:8px}.ld{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@
       <p class="s">Ca công tác, ca phục vụ bay, trực tại Đội</p>
       <div class="ld" id="ld"><i></i></div>
       <p class="st" id="st" role="status" aria-live="polite">Đang kết nối ứng dụng…</p>
-      <div class="status-actions"><button class="b-in" id="goBtn" disabled type="button">Đang kết nối…</button><button id="retry" hidden type="button">Thử lại</button><a id="direct" hidden>Mở trực tiếp</a><button id="guideBtn" hidden type="button" aria-expanded="false">Cài biểu tượng</button></div><small class="version">LCT-ANHK_CM · v1.10.15</small>
+      <div class="status-actions"><button class="b-in" id="goBtn" disabled type="button">Đang kết nối…</button><button id="retry" hidden type="button">Thử lại</button><a id="direct" hidden>Mở trực tiếp</a><button id="guideBtn" hidden type="button" aria-expanded="false">Cài biểu tượng</button></div><small class="version">LCT-ANHK_CM · v1.10.19</small>
     </div>
     <section class="ins" id="ins" aria-labelledby="insT">
       <h2 id="insT">Cài lên màn hình chính</h2>
