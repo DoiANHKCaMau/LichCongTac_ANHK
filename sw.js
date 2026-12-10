@@ -1,5 +1,5 @@
 /* Service worker trang khởi động LCT-ANHK_CM: lưu sẵn trang + biểu tượng; nhận thông báo đẩy (Firebase). Không lưu dữ liệu cán bộ. */
-var CACHE='lct-start-v1119';
+var CACHE='lct-start-v1120';
 var SHELL=['./','./index.html','./config.js','./manifest.webmanifest'];
 var CRITICAL=['./logo-xnc.webp','./trongdong.webp','./favicon.png'];
 var ASSETS=CRITICAL.concat(['./icon-192.png','./icon-512.png','./apple-touch-icon.png','./icon-maskable-512.png','./canghk.webp','./canghk_m.webp','./canghk.jpg','./canghk_m.jpg']);

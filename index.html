@@ -17,7 +17,8 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#1E2716;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff}
-  #f{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;border:0;background:#EFEEE6}
+  /* 1.10.20: chừa vùng thanh trạng thái iPhone (giờ, sóng, pin) để tiêu đề ứng dụng không bị đè */
+  #f{position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;left:0;width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#EFEEE6}
   .sp{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;background:#1E2716;transition:opacity .45s ease;z-index:5;overflow-y:auto;overflow-x:hidden}
   /* phía trên: trống đồng + logo, tên ứng dụng, hướng dẫn cài */
   .top{position:relative;flex:0 0 auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left));overflow:hidden}
@@ -109,7 +110,7 @@
       <p class="s">Ca công tác, ca phục vụ bay, trực tại Đội</p>
       <div class="ld" id="ld"><i></i></div>
       <p class="st" id="st" role="status" aria-live="polite">Đang kết nối ứng dụng…</p>
-      <div class="status-actions"><button class="b-in" id="goBtn" disabled type="button">Đang kết nối…</button><button id="retry" hidden type="button">Thử lại</button><a id="direct" hidden>Mở trực tiếp</a><button id="guideBtn" hidden type="button" aria-expanded="false">Cài biểu tượng</button></div><small class="version">LCT-ANHK_CM · v1.10.19</small>
+      <div class="status-actions"><button class="b-in" id="goBtn" disabled type="button">Đang kết nối…</button><button id="retry" hidden type="button">Thử lại</button><a id="direct" hidden>Mở trực tiếp</a><button id="guideBtn" hidden type="button" aria-expanded="false">Cài biểu tượng</button></div><small class="version">LCT-ANHK_CM · v1.10.20</small>
     </div>
     <section class="ins" id="ins" aria-labelledby="insT">
       <h2 id="insT">Cài lên màn hình chính</h2>
@@ -205,6 +206,7 @@
   window.addEventListener('message', function (e) {
     var d = e.data || {}; if (typeof d !== 'object' || !/^lct-/.test(d.type || '')) return;
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|google\.com)$/.test(e.origin)) return;   // chỉ nhận từ ứng dụng Apps Script
+    if (d.type === 'lct-alive') { if (d.channel === channel && !loaded) { markReady(); status('Đang mở ứng dụng…'); } return; }   // 1.10.20: máy chủ đã trả trang, mở khung ứng dụng sớm
     if(d.channel!==channel||!e.source||(appWin&&e.source!==appWin)||(!appWin&&d.type!=='lct-hello'))return;appWin=e.source;var appOrigin=e.origin;
     var reply=function(o){try{o.channel=channel;appWin.postMessage(o,appOrigin);}catch(x){}};window.__lctReply=reply;
     if (d.type === 'lct-hello') {
