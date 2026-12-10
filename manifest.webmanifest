@@ -1,10 +1,10 @@
 {
   "name": "Lịch công tác Đội ANHK Cà Mau",
-  "short_name": "Lịch CT ANHK",
+  "short_name": "LỊCH TRỰC ANHK",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1E2716",
+  "background_color": "#F6EFD9",
   "theme_color": "#1E2716",
   "lang": "vi",
   "icons": [

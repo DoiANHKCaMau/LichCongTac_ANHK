@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Lịch CT ANHK">
+<meta name="apple-mobile-web-app-title" content="LỊCH TRỰC ANHK">
 <title>LCT-ANHK_CM</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,14 +19,21 @@
   #f{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;border:0;background:#EFEEE6}
   .sp{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;background:#1E2716;transition:opacity .45s ease;z-index:5;overflow-y:auto;overflow-x:hidden}
   /* phía trên: trống đồng + logo, tên ứng dụng, hướng dẫn cài */
-  .top{position:relative;flex:1 0 auto;padding:calc(28px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left));overflow:hidden}
-  .td{position:absolute;left:50%;top:calc(-6vmin + env(safe-area-inset-top));width:min(118vw,780px);height:min(118vw,780px);transform:translateX(-50%);background:url(trongdong.webp) center/contain no-repeat;opacity:.7;pointer-events:none}
-  .top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(30,39,22,0),#1E2716);pointer-events:none}
+  .top{position:relative;flex:0 0 auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left));overflow:hidden}
+  .td{position:absolute;left:50%;top:calc(-22vw + env(safe-area-inset-top));width:min(132vw,820px);height:min(132vw,820px);transform:translateX(-50%);background:url(trongdong.webp) center/contain no-repeat;opacity:1;pointer-events:none}
+  .sp{background:linear-gradient(180deg,#5E6A45 0%,#46522F 38%,#2E3922 70%,#1E2716 100%)}
+  .top::after{display:none}
   @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
   .id{position:relative;z-index:2;max-width:560px;margin:0 auto;text-align:center}
-  .id .lg{width:min(56vw,220px);height:auto;margin-top:min(14vw,90px);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+  .id .lg{width:min(28vw,110px);height:auto;margin-top:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+  .cq{margin:10px 0 0;line-height:1.35;text-shadow:0 1px 6px rgba(20,26,14,.9)}
+  .cq span{display:block}
+  .cq .c1{font-size:13.5px;font-weight:600;letter-spacing:.04em;color:#F3EBD2}
+  .cq .c2{font-size:15px;font-weight:800;letter-spacing:.02em;color:#fff}
+  .cq .c2::after{content:'';display:block;width:33%;height:1.5px;margin:5px auto 5px;background:#F5BC45;border-radius:1px}
+  .cq .c3{font-size:15px;font-weight:800;letter-spacing:.02em;color:#F5BC45}
   .id .u{margin:12px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;color:#F5BC45;text-shadow:0 1px 6px #1E2716}
-  .id h1{margin:4px 0 6px;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 10px #1E2716}
+  .id h1{margin:12px 0 2px;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 10px #1E2716}
   .id .s{margin:0;font-size:14.5px;color:rgba(255,255,255,.85);line-height:1.45;text-shadow:0 1px 6px #1E2716}
   .ld{margin:20px auto 0;width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
   .ld i{display:block;width:40%;height:100%;border-radius:4px;background:#F2A516;animation:ld 1.2s ease-in-out infinite}
@@ -55,7 +62,8 @@
   .ins input[type=checkbox]{accent-color:#3A472C}
   .id .u,.id .s{overflow-wrap:break-word}
   :focus-visible{outline:3px solid #F5BC45;outline-offset:3px}
-  @media(max-width:360px){.top{padding-left:12px;padding-right:12px}.ins{padding:12px}.id h1{font-size:27px}.ins .row>button{flex:1 1 100%}.ins .k{white-space:normal}.id .lg{margin-top:18px}}
+  @media(max-width:360px){.top{padding-left:12px;padding-right:12px}.ins{padding:12px}.id h1{font-size:26px}.ins .row>button{flex:1 1 100%}.ins .k{white-space:normal}.cq .c2,.cq .c3{font-size:13.5px}.cq .c1{font-size:12.5px}}
+  .ins .os{display:flex;gap:4px;margin:4px 0 6px;padding:3px;background:#F1EFE7;border-radius:12px}.ins .os button{flex:1;min-height:38px;padding:6px 10px;border-radius:9px;background:none;color:#5E6455;font-size:14px}.ins .os button.on{background:#1E2716;color:#F5BC45}
   .ins .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
   .ins button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer}
   .b-in{background:#F2A516;color:#2A1E00}
@@ -63,16 +71,16 @@
   .b-go[disabled]{opacity:.5}
   .ins label{display:flex;gap:6px;align-items:center;font-size:13px;color:#5E6455;margin-top:8px}
   /* phía dưới: ảnh Cảng hàng không */
-  .ph{position:relative;flex:0 0 auto;height:34vh;min-height:170px;overflow:hidden;background:#2B3820}
+  .ph{position:relative;flex:1 0 auto;min-height:max(46vh,230px);overflow:hidden;background:#2B3820;margin-top:-28px}
   .ph picture,.ph img.bg{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%}
   .ph img.bg{object-fit:cover;object-position:58% 46%}
-  .ph::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:1;background:linear-gradient(180deg,#1E2716 0%,rgba(30,39,22,.35) 30%,rgba(30,39,22,0) 55%)}
-  @media (max-width:700px){.ph{height:60vw;min-height:0}.ph img.bg{object-position:center top}}
-  .sp.g .id .lg{width:min(36vw,170px);margin-top:min(4vw,30px)}
+  .ph::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:1;background:linear-gradient(180deg,#323D27 0%,rgba(50,61,39,.85) 8%,rgba(50,61,39,.3) 20%,rgba(30,39,22,0) 34%)}
+  @media (max-width:700px){.ph img.bg{object-position:58% 40%}}
+  .sp.g .id .lg{width:min(24vw,90px)}
   .sp.g .id h1{font-size:28px}
   .sp.g .ins{margin-top:14px}
-  @media (min-width:900px){.id h1{font-size:40px}.td{top:-14vh}.top{display:flex;flex-direction:column;justify-content:center}.id .lg{margin-top:0}.ph{height:32vh;min-height:200px}}
-  @media (max-height:600px){.ph{display:none}}
+  @media (min-width:900px){.id h1{font-size:38px}.td{top:-40vh}.cq .c1{font-size:15px}.cq .c2,.cq .c3{font-size:17px}.ph{min-height:40vh}}
+  @media (max-height:520px){.ph{display:none}}
   @media (prefers-reduced-motion:reduce){.td,.ld i{animation:none}}
 
 /* 1.6.3 – đăng nhập vân tay / Face ID */
@@ -84,6 +92,9 @@
 #bioOv button{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 #bioOk{background:#4A5A2A;color:#fff} #bioNo{background:none;color:#5B6150;margin-top:6px}
 @media (min-width:700px){#bioOv{align-items:center}}
+  .status-actions #goBtn{background:#F2A516;color:#261D06;font-weight:800;min-width:135px}
+  .status-actions a{text-decoration:none}.status-actions #guideBtn{background:transparent}
+  @media(max-width:430px){.status-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status-actions>*{min-width:0;white-space:normal;text-align:center}.status-actions #goBtn{grid-column:1/-1}.top{padding-top:calc(12px + env(safe-area-inset-top))}.id .lg{width:min(22vw,82px)}.id h1{margin-top:8px}.ld{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -92,38 +103,39 @@
     <div class="td" aria-hidden="true"></div>
     <div class="id">
       <img class="lg" src="logo-xnc.webp" alt="Logo Quản lý xuất nhập cảnh">
-      <p class="u">Phòng Quản lý xuất nhập cảnh · Cà Mau</p>
+      <p class="cq"><span class="c1">CÔNG AN TỈNH CÀ MAU</span><span class="c2">PHÒNG QUẢN LÝ XUẤT NHẬP CẢNH</span><span class="c3">ĐỘI AN NINH HÀNG KHÔNG</span></p>
       <h1>Lịch công tác</h1>
-      <p class="s">Đội An ninh hàng không<br>Ca công tác, ca phục vụ bay, trực tại Đội</p>
+      <p class="s">Ca công tác, ca phục vụ bay, trực tại Đội</p>
       <div class="ld" id="ld"><i></i></div>
       <p class="st" id="st" role="status" aria-live="polite">Đang kết nối ứng dụng…</p>
-      <div class="status-actions"><a id="direct" hidden target="_self">Mở trực tiếp</a><button id="retry" hidden type="button">Thử lại</button></div><small class="version">LCT-ANHK_CM · v1.10.6</small>
+      <div class="status-actions"><button class="b-in" id="goBtn" disabled type="button">Đang kết nối…</button><button id="retry" hidden type="button">Thử lại</button><a id="direct" hidden>Mở trực tiếp</a><button id="guideBtn" hidden type="button" aria-expanded="false">Cài biểu tượng</button></div><small class="version">LCT-ANHK_CM · v1.10.15</small>
     </div>
     <section class="ins" id="ins" aria-labelledby="insT">
       <h2 id="insT">Cài lên màn hình chính</h2>
-      <p id="insP">Làm một lần. Sau đó mở bằng biểu tượng <b>Lịch CT ANHK</b> để xem toàn màn hình và nhận thông báo nhắc ca.</p>
-      <ol id="insL"></ol>
-      <div class="row"><button class="b-in" id="insBtn" hidden>Cài đặt ngay</button><button class="b-go" id="goBtn" disabled>Đang tải…</button></div>
+      <p id="insP">Làm một lần. Sau đó mở bằng biểu tượng <b>LỊCH TRỰC ANHK</b> để xem toàn màn hình và nhận thông báo nhắc ca.</p>
+      <div class="os" id="insOs" role="tablist"><button type="button" data-os="a" role="tab">Android</button><button type="button" data-os="i" role="tab">iPhone</button></div><ol id="insL"></ol>
+      <div class="row"><button class="b-in" id="insBtn" hidden>Cài đặt ngay</button></div>
       <label><input type="checkbox" id="noAsk"> Đã cài, không nhắc lại trên máy này</label>
     </section>
   </div>
-  <div class="ph"><picture><source media="(max-width:700px)" srcset="canghk_m.webp" type="image/webp"><source media="(max-width:700px)" srcset="canghk_m.jpg"><source srcset="canghk.webp" type="image/webp"><img class="bg" src="canghk.jpg" alt="Nhà ga Cảng Hàng không Cà Mau"></picture></div>
+  <div class="ph"><picture><source media="(max-width:700px)" srcset="canghk_m.webp" type="image/webp"><source media="(max-width:700px)" srcset="canghk_m.jpg"><source srcset="canghk.webp" type="image/webp"><img class="bg" src="canghk.jpg" loading="lazy" decoding="async" alt="Nhà ga Cảng Hàng không Cà Mau"></picture></div>
 </div>
 <script>
 (function () {
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua)),inApp=/Zalo|FBAN|FBAV|Instagram/.test(ua);
-  var st=document.getElementById('st'),ld=document.getElementById('ld'),direct=document.getElementById('direct'),retry=document.getElementById('retry'),target;
+  var st=document.getElementById('st'),ld=document.getElementById('ld'),retry=document.getElementById('retry'),target;
   function status(text){st.textContent=text;}
-  function validLink(x){return /^(home|mine|week|live|leave|lists|stats|flights|fdata|away|notes|book|holidays|rules|accounts|config|more)$/.test(x||'')?x:'';}
+  function validLink(x){return /^(home|mine|week|live|leave|tasks|contacts|lists|stats|flights|fdata|away|notes|book|holidays|rules|accounts|config|more)$/.test(x||'')?x:'';}
   try{target=new URL(typeof APP_URL==='string'?APP_URL:'');if(target.protocol!=='https:'||target.hostname!=='script.google.com'||!/^\/macros\/s\/[^/]+\/exec$/.test(target.pathname)||/DAN_MA_TRIEN_KHAI/.test(target.href))throw Error('config');}
   catch(x){ld.style.display='none';status('Chưa cấu hình đường dẫn ứng dụng hợp lệ. Quản trị cần nhập đường dẫn /exec vào config.js trước khi triển khai. Chưa kết nối với dữ liệu công tác.');return;}
-  var cleanHash=validLink(location.hash.slice(1));target.hash=cleanHash?'#'+cleanHash:'';direct.href=target.href;direct.hidden=false;
+  var cleanHash=validLink(location.hash.slice(1));target.hash=cleanHash?'#'+cleanHash:'';
+  var direct=document.getElementById('direct'),guideBtn=document.getElementById('guideBtn');direct.href=target.href;direct.rel='noopener';direct.hidden=true;direct.remove();direct.title=ios?'Nếu iPhone/iPad thường mất phiên, mở trực tiếp bằng Safari':'Mở ứng dụng trực tiếp, không qua khung nhúng';
   var mode=typeof CHE_DO==='string'?CHE_DO:'nhung';
   if(mode==='chuyen'){location.replace(target.href);return;}
-  var swError='',swReady='serviceWorker' in navigator?navigator.serviceWorker.register('sw.js').then(function(){return true;}).catch(function(e){swError=String(e.message||e);return false;}):Promise.resolve(false);
-  if(!window.crypto||!crypto.getRandomValues){ld.style.display='none';status('Cần mở trang bằng HTTPS để dùng chế độ nhúng. Có thể mở trực tiếp.');return;}
-  var channel=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');target.searchParams.set('lct_channel',channel);var t0=Date.now(),f=document.createElement('iframe');f.id='f';f.src=target.href;f.allow='clipboard-write';f.title='Lịch công tác';
+  var swError='',swReady=new Promise(function(done){if(!('serviceWorker' in navigator))return done(false);navigator.serviceWorker.register('sw.js').then(function(){done(true);}).catch(function(e){swError=String(e.message||e);done(false);});});
+  if(!window.crypto||!crypto.getRandomValues){ld.style.display='none';location.replace(target.href);return;}
+  var channel=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');target.searchParams.set('lct_channel',channel);if(/^https:\/\/[a-z0-9-]+\.github\.io$/i.test(location.origin))target.searchParams.set('lct_host',location.origin);var t0=Date.now(),f=document.createElement('iframe');f.id='f';f.src=target.href;f.allow='clipboard-write';f.title='Lịch công tác';
   var SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg>';
   var DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
   var mobile=/Android|iPhone|iPad|iPod/.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));
@@ -134,27 +146,34 @@
   function hideSplash(){var s=document.getElementById('sp');if(!s||closing||!loaded)return;closing=true;s.style.opacity=0;s.style.pointerEvents='none';setTimeout(function(){s.remove();},450);}
   function steps(a){document.getElementById('insL').innerHTML=a.map(function(x){return '<li><span>'+x+'</span></li>';}).join('');}
   if(guide){
-    document.getElementById('ins').style.display='block';document.getElementById('sp').classList.add('g');
-    if(inApp){document.getElementById('insT').textContent='Mở bằng trình duyệt trước';steps(['Bấm nút '+'<span class="k">'+DOTS+'</span> hoặc <span class="k">…</span> ở góc trên.','Chọn <b>Mở bằng trình duyệt</b> ('+(ios?'Safari':'Chrome')+').','Làm tiếp các bước cài đặt hiện trên trình duyệt.']);}
-    else if(ios){steps(['Mở trang này bằng <b>Safari</b>.','Bấm nút Chia sẻ <span class="k">'+SHARE+'</span> ở thanh dưới (iPad: góc trên).','Kéo xuống, chọn <b>Thêm vào MH chính</b>.','Bấm <b>Thêm</b>. Mở ứng dụng từ biểu tượng mới.']);}
-    else{steps(['Bấm <span class="k">'+DOTS+'</span> ở góc trên bên phải Chrome.','Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.','Bấm <b>Cài đặt</b>. Mở ứng dụng từ biểu tượng mới.']);}
+    guideBtn.hidden=false;document.getElementById('sp').classList.add('g');
+    if(inApp){document.getElementById('insOs').style.display='none';document.getElementById('insT').textContent='Mở bằng trình duyệt trước';steps(['Bấm nút '+'<span class="k">'+DOTS+'</span> hoặc <span class="k">…</span> ở góc trên.','Chọn <b>Mở bằng trình duyệt</b> ('+(ios?'Safari':'Chrome')+').','Làm tiếp các bước cài đặt hiện trên trình duyệt.']);}
+    else{
+      var AND=['Mở trang này bằng <b>Chrome</b> (hoặc Samsung Internet).','Bấm nút <b>Cài đặt ngay</b> bên dưới. Nếu không có nút: bấm <span class="k">'+DOTS+'</span> ở góc trên bên phải.','Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>, rồi bấm <b>Cài đặt</b>.','Mở ứng dụng từ biểu tượng <b>LỊCH TRỰC ANHK</b> mới trên màn hình.'];
+      var IPH=['Mở trang này bằng <b>Safari</b> (iOS 16.4 trở lên).','Bấm nút Chia sẻ <span class="k">'+SHARE+'</span> ở thanh dưới (iPad: góc trên).','Kéo xuống, chọn <b>Thêm vào MH chính</b>, bấm <b>Thêm</b>.','Mở ứng dụng từ biểu tượng <b>LỊCH TRỰC ANHK</b> mới trên màn hình.'];
+      var osB=document.querySelectorAll('#insOs button');function pick(o){steps(o==='i'?IPH:AND);osB.forEach(function(b){var on=b.dataset.os===o;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});}
+      osB.forEach(function(b){b.onclick=function(){pick(b.dataset.os);};});pick(ios?'i':'a');
+    }
   }
+  guideBtn.onclick=function(){var ins=document.getElementById('ins'),open=ins.style.display==='block';ins.style.display=open?'none':'block';guideBtn.setAttribute('aria-expanded',String(!open));guideBtn.textContent=open?'Cài biểu tượng':'Ẩn hướng dẫn';};
   document.getElementById('noAsk').onchange=function(){try{localStorage.setItem('lct_install_ok',this.checked?'1':'');}catch(x){}};
   var go=document.getElementById('goBtn');go.onclick=hideSplash;
   function markReady(){
-    if(loaded)return;loaded=true;ld.style.display='none';status('Ứng dụng đã sẵn sàng.');go.disabled=false;go.textContent='Vào ứng dụng';retry.hidden=true;
+    if(loaded)return;loaded=true;ld.style.display='none';status('Ứng dụng đã phản hồi.');go.disabled=false;go.textContent='Vào ứng dụng';retry.hidden=true;
     if(!guide)setTimeout(function(){if(!guide)hideSplash();},Math.max(0,500-(Date.now()-t0)));
   }
-  // iframe load can fire for error pages and does not prove GAS is ready.
-  f.onload=function(){if(!loaded)status('Đã tải khung, đang chờ ứng dụng phản hồi…');};
-  f.onerror=function(){if(!loaded){ld.style.display='none';status('Không tải được khung ứng dụng. Hãy thử lại hoặc mở trực tiếp.');retry.hidden=false;}};
+  // Chỉ lct-hello đúng origin/channel xác nhận kết nối. onload KHÔNG chứng minh GAS hoạt động.
+  f.onload=function(){if(loaded)return;status('Đang tải giao diện…');setTimeout(function(){if(!loaded){/* 1.10.14: không giữ người dùng ở trang khởi động; hiện thẳng khung ứng dụng (kể cả trang báo lỗi/đăng nhập của Google nếu triển khai sai quyền truy cập) */markReady();status('Đã mở ứng dụng.');}},10000);};
+  f.onerror=function(){if(!loaded){ld.style.display='none';status('Không tải được ứng dụng. Kiểm tra mạng rồi bấm Thử lại.');retry.hidden=false;}};
   retry.onclick=function(){location.reload();};
-  setTimeout(function(){if(!loaded&&document.getElementById('sp')){ld.style.display='none';status('Chưa nhận phản hồi từ ứng dụng. Kiểm tra mạng và URL_TRANG_KHOI_DONG (đúng địa chỉ hosting), hoặc mở trực tiếp.');retry.hidden=false;}},12000);
+  window.addEventListener('offline',function(){if(!loaded){status('Đang ngoại tuyến. Vui lòng kết nối mạng.');retry.hidden=false;}});
+  window.addEventListener('online',function(){if(!loaded){status('Đã có mạng trở lại. Đang chờ ứng dụng phản hồi; có thể bấm Thử lại.');retry.hidden=false;}});
+  setTimeout(function(){if(!loaded&&document.getElementById('sp')){ld.style.display='none';status(navigator.onLine===false?'Đang ngoại tuyến. Kết nối mạng rồi Thử lại.':'Mạng chậm, ứng dụng chưa tải xong. Bấm Thử lại.');retry.hidden=false;}},24000);
   document.body.insertBefore(f, document.body.firstChild);
   // Nút cài đặt trực tiếp (Chrome Android / máy tính)
   var deferred = null;
-  window.addEventListener('beforeinstallprompt',function(e){var sp=document.getElementById('sp'),b=document.getElementById('insBtn');if(standalone||asked||!sp||closing||!b)return;e.preventDefault();deferred=e;b.hidden=false;if(!guide){document.getElementById('ins').style.display='block';guide=true;document.getElementById('insP').textContent='Cài ứng dụng lên máy để mở nhanh, toàn màn hình, nhận thông báo nhắc ca.';steps([]);if(loaded){go.disabled=false;go.textContent='Vào ứng dụng';}}});
-  document.getElementById('insBtn').onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted'){try{localStorage.setItem('lct_install_ok','1');}catch(x){}guide=false;if(loaded)hideSplash();}}).catch(function(){status('Chưa cài được. Có thể dùng hướng dẫn hoặc mở trực tiếp.');}); deferred = null; this.hidden=true; };
+  window.addEventListener('beforeinstallprompt',function(e){var sp=document.getElementById('sp'),b=document.getElementById('insBtn');if(standalone||asked||!sp||closing||!b)return;e.preventDefault();deferred=e;b.hidden=false;if(!guide){document.getElementById('ins').style.display='block';guide=true;document.getElementById('insP').textContent='Cài ứng dụng lên máy để mở nhanh, toàn màn hình, nhận thông báo nhắc ca.';document.getElementById('insOs').style.display='none';steps([]);if(loaded){go.disabled=false;go.textContent='Vào ứng dụng';}}});
+  document.getElementById('insBtn').onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function(c){if(c&&c.outcome==='accepted'){try{localStorage.setItem('lct_install_ok','1');}catch(x){}guide=false;if(loaded)hideSplash();}}).catch(function(){status('Chưa cài được. Làm theo hướng dẫn ở trên.');}); deferred = null; this.hidden=true; };
   window.addEventListener('appinstalled',function(){try{localStorage.setItem('lct_install_ok','1');}catch(x){}});
 
   // ===== Thông báo đẩy (Firebase Cloud Messaging) =====
@@ -188,7 +207,7 @@
     if(d.channel!==channel||!e.source||(appWin&&e.source!==appWin)||(!appWin&&d.type!=='lct-hello'))return;appWin=e.source;var appOrigin=e.origin;
     var reply=function(o){try{o.channel=channel;appWin.postMessage(o,appOrigin);}catch(x){}};window.__lctReply=reply;
     if (d.type === 'lct-hello') {
-      markReady();
+      if(window.__lctHello)return;window.__lctHello=true;markReady();
       var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
       if(pendingLink){reply({type:'lct-open',link:pendingLink});pendingLink='';}
       if(perm==='granted'&&FIREBASE_CONFIG)getTok().then(function(t){reply({type:'lct-host',permission:perm,token:t,device:device()});}).catch(function(){reply({type:'lct-host',permission:perm});});
